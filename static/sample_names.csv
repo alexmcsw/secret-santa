@@ -1,0 +1,5 @@
+name, email, partner_name
+Alice,test_A,Bob
+Bob,test_B,Alice
+Yves,test_C,Eve
+Eve,test_D,Yves
