@@ -4,8 +4,8 @@ library(purrr)
 
 # Create email
 make_email <- function(match) {
-  email <- compose_email(
-    body = md(
+  list(
+    "body" = md(
       paste0(
         "
 ## Hello ",
@@ -22,7 +22,7 @@ The person you are giving a gift to is:
         
 ### 🤑 Please note the gift limit is $30!!
 
-### 📅 Please fill out this [Doodle poll]() with your availability for the gift exchange.
+### 📅 Please fill out this [Doodle poll](https://doodle.com/group-poll/participate/dwgB18Jd) with your availability for the gift exchange.
 
 
 
@@ -34,18 +34,25 @@ Alex 🌻(automatedly so I have not read the matches!!)
 "
       )
     ),
-    footer = md(
-      "
-sent via the [blastula](https://rstudio.github.io/blastula) R package
-"
-    )
+    "email" = match$email
   )
-  # The email message can always be
-  # previewed by calling the object
-  if (interactive()) {
-    email
-  }
 }
 
 
 emails <- map(matches, make_email)
+
+send_email <- function(email) {
+  compose_email(body = email$body) |>
+    smtp_send(
+      from = "alexmcsw@gmail.com",
+      to = email$email,
+      subject = "🤐🎄 Secret Santa",
+      credentials = creds_key(id = "gmail")
+    )
+}
+
+for (email in emails) {
+  print(email$email)
+}
+
+map(emails, send_email)
